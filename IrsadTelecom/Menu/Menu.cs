@@ -12,8 +12,7 @@ namespace IrsadTelecom
 
         public Admin Admin { get; set; } 
 
-      
-
+        public User CurrentUser { get; set; }
 
         public void Entry()
         {
@@ -26,6 +25,7 @@ namespace IrsadTelecom
             switch (key.KeyChar)
             {
                 case '1':
+                    CurrentUser.UserMenu();
                     break;
                 case '2':
                     Admin.AdminMenu();

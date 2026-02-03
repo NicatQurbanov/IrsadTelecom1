@@ -4,7 +4,6 @@
     {
        public static void Main(string[] args)
         {
-            User nijat = new("nijat");
             ProfileController profiles = new();
 
             Telephone iphone = new("Apple", "Iphone14Pro", 2500.99m, "356789012345670");
@@ -19,12 +18,11 @@
 
             Menu menu = new(profiles, products);
             Admin admin = new(menu);
+            User nijat = new("nijat", menu);
+            menu.CurrentUser = nijat;   
             menu.Admin = admin;
             profiles.profiles.AddRange(admin, nijat);
             menu.Entry();
-
-            // IMEI @"^\d{15}$" MACAddress  @"^([0-9A-Fa-f]{2}([-:])){5}[0-9A-Fa-f]{2}$"
-
         }
     }
 }
